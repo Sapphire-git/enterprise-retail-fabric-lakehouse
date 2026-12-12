@@ -7,3 +7,13 @@ Established offline engineering rules, retail KPI definitions, medallion and ser
 Validation on Python 3.12.14 included five passing unit and CLI integration tests. The tests exercise contract fields and references, payment reconciliation, partial refunds, FX coverage, changing seeds, configured orders, anomaly records, manifest checksums, deterministic output and protection against overwrites.
 
 The next scheduled slot should continue with Bronze manifest intake and raw batch retention. Fabric deployment and service-specific tests are future work.
+
+## Verified foundation commit trail
+
+- [fbf97041a7f2ff154b5e18817fccb8b68c297118](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/fbf97041a7f2ff154b5e18817fccb8b68c297118) docs: establish repository operating rules
+- [6aab53fdf6bb31cc00904facfc92ca053a5a9454](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/6aab53fdf6bb31cc00904facfc92ca053a5a9454) docs: define retail requirements and KPI semantics
+- [bf9a07641225fc03ee5f245cb172264bd37aedd2](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/bf9a07641225fc03ee5f245cb172264bd37aedd2) docs: design medallion architecture and milestone gates
+- [dd3d006b7a1baefac1618d8eb561812834b86a08](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/dd3d006b7a1baefac1618d8eb561812834b86a08) feat: define versioned retail source contracts
+- [bc9420cfbb81e1f2a35c79e1d94057d96853be48](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/bc9420cfbb81e1f2a35c79e1d94057d96853be48) feat: generate seeded multi-country retail fixtures
+- [21af69a0db84837cc6ea296ce966e554f21604e1](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/21af69a0db84837cc6ea296ce966e554f21604e1) feat: add offline fixture runtime and version manifest
+- [9038fc1b16b1f9b2eb835f25814b916ff8804949](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/9038fc1b16b1f9b2eb835f25814b916ff8804949) test: validate source fixtures and record the first-run handoff
