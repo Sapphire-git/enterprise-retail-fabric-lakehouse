@@ -1,0 +1,3 @@
+# Source contracts
+
+Each source has a CSV with the named columns in contract order. Primary keys describe clean rows. The scenario dataset deliberately includes violations and multiple versions of some business keys. Empty values represent nulls, timestamps must carry an offset, dates use ISO 8601, decimals use a period, and booleans are lowercase true or false. Monetary amounts are denominated in the row or parent order currency and FX is USD per source currency unit. Product costs are effective-dated. Inventory quantities are sellable stock by warehouse. Customer and product rows carry update and arrival times for as-of processing. Use the version manifest to resolve schema evolution. Known scenario records are catalogued by source and key.

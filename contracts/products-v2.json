@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "sources": {
+    "products": {
+      "primary_key": [
+        "product_id"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "categories",
+            "column": "category_id"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "arrived_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    }
+  }
+}

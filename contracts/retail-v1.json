@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "customers": {
+      "primary_key": [
+        "customer_id"
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "segment",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "arrived_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ]
+    },
+    "categories": {
+      "primary_key": [
+        "category_id"
+      ],
+      "columns": [
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    },
+    "products": {
+      "primary_key": [
+        "product_id"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "categories",
+            "column": "category_id"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "arrived_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ]
+    },
+    "channels": {
+      "primary_key": [
+        "channel_id"
+      ],
+      "columns": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    },
+    "stores": {
+      "primary_key": [
+        "store_id"
+      ],
+      "columns": [
+        {
+          "name": "store_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    },
+    "warehouses": {
+      "primary_key": [
+        "warehouse_id"
+      ],
+      "columns": [
+        {
+          "name": "warehouse_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    },
+    "suppliers": {
+      "primary_key": [
+        "supplier_id"
+      ],
+      "columns": [
+        {
+          "name": "supplier_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    },
+    "promotions": {
+      "primary_key": [
+        "promotion_id"
+      ],
+      "columns": [
+        {
+          "name": "promotion_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "starts_on",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "ends_on",
+          "type": "date",
+          "nullable": false
+        }
+      ]
+    },
+    "exchange_rates": {
+      "primary_key": [
+        "business_date",
+        "currency"
+      ],
+      "columns": [
+        {
+          "name": "business_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "usd_per_unit",
+          "type": "decimal",
+          "nullable": false
+        }
+      ]
+    },
+    "product_costs": {
+      "primary_key": [
+        "product_id",
+        "effective_on",
+        "currency"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "products",
+            "column": "product_id"
+          }
+        },
+        {
+          "name": "effective_on",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "unit_cost",
+          "type": "decimal",
+          "nullable": false
+        }
+      ]
+    },
+    "orders": {
+      "primary_key": [
+        "order_id"
+      ],
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "customers",
+            "column": "customer_id"
+          }
+        },
+        {
+          "name": "store_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "stores",
+            "column": "store_id"
+          }
+        },
+        {
+          "name": "channel_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "channels",
+            "column": "channel_id"
+          }
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "ordered_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "business_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "arrived_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ]
+    },
+    "order_lines": {
+      "primary_key": [
+        "line_id"
+      ],
+      "columns": [
+        {
+          "name": "line_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "order_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "orders",
+            "column": "order_id"
+          }
+        },
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "products",
+            "column": "product_id"
+          }
+        },
+        {
+          "name": "promotion_id",
+          "type": "string",
+          "nullable": true,
+          "references": {
+            "source": "promotions",
+            "column": "promotion_id"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "discount",
+          "type": "decimal",
+          "nullable": false
+        }
+      ]
+    },
+    "payments": {
+      "primary_key": [
+        "payment_id"
+      ],
+      "columns": [
+        {
+          "name": "payment_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "order_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "orders",
+            "column": "order_id"
+          }
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ]
+    },
+    "refunds": {
+      "primary_key": [
+        "refund_id"
+      ],
+      "columns": [
+        {
+          "name": "refund_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "line_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "order_lines",
+            "column": "line_id"
+          }
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "sellable",
+          "type": "boolean",
+          "nullable": false
+        },
+        {
+          "name": "refunded_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ]
+    },
+    "inventory_snapshots": {
+      "primary_key": [
+        "business_date",
+        "warehouse_id",
+        "product_id"
+      ],
+      "columns": [
+        {
+          "name": "business_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "warehouse_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "warehouses",
+            "column": "warehouse_id"
+          }
+        },
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": false,
+          "references": {
+            "source": "products",
+            "column": "product_id"
+          }
+        },
+        {
+          "name": "available_quantity",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    }
+  }
+}
