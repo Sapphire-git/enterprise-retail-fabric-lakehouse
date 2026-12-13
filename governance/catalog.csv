@@ -1,0 +1,7 @@
+asset,owner,classification
+raw_orders,Commerce,Restricted
+DimCustomer,CRM,Restricted
+FactSales,Finance,Confidential
+FactReturns,Finance,Confidential
+FactInventorySnapshot,Supply Chain,Internal
+KPI_summary,Analytics,Internal

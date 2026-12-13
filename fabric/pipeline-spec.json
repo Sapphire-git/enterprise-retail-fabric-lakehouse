@@ -1,0 +1,50 @@
+{
+  "activities": [
+    {
+      "name": "verify_manifest",
+      "depends_on": [],
+      "output": "verified batch",
+      "retries": 0
+    },
+    {
+      "name": "bronze",
+      "depends_on": [
+        "verify_manifest"
+      ],
+      "output": "archive and quarantine",
+      "retries": 2
+    },
+    {
+      "name": "silver",
+      "depends_on": [
+        "bronze"
+      ],
+      "output": "versioned Delta",
+      "retries": 0
+    },
+    {
+      "name": "gold",
+      "depends_on": [
+        "silver"
+      ],
+      "output": "facts and dimensions",
+      "retries": 0
+    },
+    {
+      "name": "reconcile",
+      "depends_on": [
+        "gold"
+      ],
+      "output": "KPI comparison",
+      "retries": 0
+    },
+    {
+      "name": "publish_serving",
+      "depends_on": [
+        "reconcile"
+      ],
+      "output": "approved snapshot",
+      "retries": 0
+    }
+  ]
+}
