@@ -15,4 +15,4 @@ Completion weights each of the ten gates equally. A gate counts after its accept
 | 9. Deployment preparation | Fabric configurations, compatibility matrix, deployment order and rollback reviewed offline |
 | 10. Handoff | Mandatory tests pass from a clean checkout. Runbooks, presentation, demo and 30+ interview exercises are complete |
 
-Gates 1 and 2 were validated in the immediate foundation run. Gate 3 is next.
+Gates 1–3 have local test evidence. Gates 4–10 have framework or documentation deliverables with outstanding runtime acceptance. See [current evidence](PROJECT_STATUS.md).

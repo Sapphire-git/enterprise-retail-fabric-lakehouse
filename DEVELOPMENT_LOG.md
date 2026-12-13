@@ -17,3 +17,9 @@ The next scheduled slot should continue with Bronze manifest intake and raw batc
 - [bc9420cfbb81e1f2a35c79e1d94057d96853be48](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/bc9420cfbb81e1f2a35c79e1d94057d96853be48) feat: generate seeded multi-country retail fixtures
 - [21af69a0db84837cc6ea296ce966e554f21604e1](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/21af69a0db84837cc6ea296ce966e554f21604e1) feat: add offline fixture runtime and version manifest
 - [9038fc1b16b1f9b2eb835f25814b916ff8804949](https://github.com/Sapphire-git/enterprise-retail-fabric-lakehouse/commit/9038fc1b16b1f9b2eb835f25814b916ff8804949) test: validate source fixtures and record the first-run handoff
+
+## 13 December 2026 · Framework release
+
+Started at 0965d13. Published and verified 48fed29 (offline walkthrough), 1527fce (CSV and SQL financial metrics), 6723b83 (cutoff and baseline tests), 20c1fb7 (deployment dependencies and governance), 0f35e33 (offline notebook runner), b0ad5fd (presentation and exercises). This entry accompanies the final README, roadmap, status and release checklist.
+
+Python 3.12.14 passed 12 tests. All 11 notebooks compiled and five ran offline with the setup described in PROJECT_STATUS.md. Distributed execution, six additional KPI comparisons and tenant validation remain open.

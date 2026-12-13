@@ -1,10 +1,41 @@
 # Enterprise Retail Fabric Lakehouse
 
-An offline-first retail analytics engineering project with a Microsoft Fabric deployment target. The foundation covers synthetic sales, inventory, returns and multi-currency sources across three markets.
+How much profit did the business earn today, and how much did an earlier order ultimately earn? This project separates event dates from order cohorts using synthetic retail transactions across three markets.
 
-## Run locally
+**Start with the [standalone Python and SQLite notebook](notebooks/retail_fabric_walkthrough.ipynb).** Run all cells with USE_SPARK disabled. Expect $9.00 net revenue, $2.40 gross profit and 26.67% gross margin.
 
-Use Python 3.12 from the repository root. The fixture generator needs only the Python standard library.
+[Demo and 30 interview questions](PROJECT_LEARNING_GUIDE.md) · [Validation evidence](PROJECT_STATUS.md) · [Deployment and rollback](docs/fabric-deployment.md)
+
+```mermaid
+flowchart TD
+ A[15 synthetic source contracts] --> B[Bronze hash and schema checks]
+ B --> C[Quarantine and audit]
+ B --> D[Silver versioned Delta records]
+ D --> E[Customer and product history]
+ D --> F[Sales, returns and inventory facts]
+ E --> F
+ F --> G[DuckDB comparison]
+ A --> H[Independent Python calculations]
+ H --> G
+ G -->|match| I[Approved serving snapshot]
+ I --> J[Power BI Direct Lake]
+ I --> K[Warehouse SQL]
+```
+
+The diagram shows the Fabric target. The offline checks cover fixture generation, Bronze, financial examples and deployment metadata.
+
+## Reproduce the offline checks
+
+Use Python 3.12 in the repository root.
+
+```sh
+python -m unittest discover -s tests -v
+python check_notebooks.py
+```
+
+For the [numbered notebooks](notebooks), start with 01–03 and 09. For 04–08 and 10 use a fresh Python 3.11/3.12 kernel, Java 17 and access to Python packages and Delta Maven artifacts. Run from a Git checkout. Check the printed SHA. Optional graphs use matplotlib. The local Spark builder must be adapted before Fabric deployment.
+
+## Generate your own batches
 
 ```sh
 python -m retail_fixture --output .local/clean --seed 42 --orders 100

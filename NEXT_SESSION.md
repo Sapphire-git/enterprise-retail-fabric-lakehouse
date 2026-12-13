@@ -1,13 +1,6 @@
-# Next development session
+# Release checks after handoff
 
-The immediate run completed gates 1 and 2. At 4:30 PM IST on 12 December, verify the latest GitHub HEAD and read the status and development log. Skip completed foundation work. If another session is advancing the same branch, coordinate before publishing. Preserve the existing schedule.
-
-Proceed with the outstanding Bronze tasks in this order.
-
-1. Define manifest intake, source schema resolution and batch identity to establish the replay contract.
-2. Retain immutable raw bytes with verified digests to support evidence and replay.
-3. Validate headers and types, and route invalid rows into quarantine with stable reason codes.
-4. Add an audit ledger for start, success, conflict and failure outcomes.
-5. Support incremental intake and safe recovery after partial failures.
-6. Test repeat ingestion, malformed input, audit reconciliation and interrupted publication on a local batch.
-7. Update the operating docs and hand off only the outstanding Bronze or Silver work to the 7:30 PM session.
+1. Clone the delivered revision in a fresh environment. Repeat both README commands. Capture the SHA and dependency versions.
+2. Execute 04–08 and 10 with Java 17 and pinned dependencies. Save Spark history, Delta versions, replay counts and six KPI comparisons. Block promotion on missing keys, duplicate grains or differences.
+3. Extend both calculations to the remaining six KPIs. Test missing inventory dates, SCD revisions, late refunds, empty prior windows and leap years.
+4. Before any live rollout, review the [deployment plan](docs/fabric-deployment.md), check role isolation, validate DAX against approved totals, rehearse rollback and obtain workspace authorization.
