@@ -1,0 +1,58 @@
+// Draft DAX expressions; configure date dimension and relationships before deployment.
+Gross Revenue = SUM(FactSales[gross_usd])
+
+Discounts = SUM(FactSales[discount_usd])
+
+Refunds = SUM(FactReturns[refund_usd])
+
+Net Revenue = [Gross Revenue] - [Discounts] - [Refunds]
+
+Gross Profit = [Net Revenue] - SUM(FactSales[sold_cost_usd]) + SUM(FactReturns[restored_cost_usd])
+
+Gross Margin % = DIVIDE([Gross Profit], [Net Revenue])
+
+Prior Period Revenue =
+VAR DaysInPeriod = DATEDIFF(MIN(DimDate[business_date]), MAX(DimDate[business_date]), DAY) + 1
+RETURN CALCULATE([Net Revenue], DATESBETWEEN(DimDate[business_date],
+ MIN(DimDate[business_date])-DaysInPeriod, MIN(DimDate[business_date])-1))
+
+Sales Growth = DIVIDE([Net Revenue] - [Prior Period Revenue], [Prior Period Revenue])
+
+Prior Year Revenue = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR(DimDate[business_date]))
+
+Year-over-Year Growth = DIVIDE([Net Revenue] - [Prior Year Revenue], [Prior Year Revenue])
+
+Average Order Value =
+VAR Cutoff = MAX(DimDate[business_date])
+VAR Cohort = VALUES(FactSales[line_id])
+VAR RefundAmount = CALCULATE([Refunds], REMOVEFILTERS(DimDate),
+ TREATAS(Cohort,FactReturns[line_id]), FactReturns[business_date] <= Cutoff)
+RETURN DIVIDE([Gross Revenue]-[Discounts]-RefundAmount,DISTINCTCOUNT(FactSales[order_id]))
+
+Return Rate =
+VAR Cutoff = MAX(DimDate[business_date])
+VAR Cohort = VALUES(FactSales[line_id])
+VAR Returned = CALCULATE(SUM(FactReturns[quantity]), REMOVEFILTERS(DimDate),
+ TREATAS(Cohort,FactReturns[line_id]),FactReturns[business_date]<=Cutoff)
+RETURN DIVIDE(COALESCE(Returned,0),SUM(FactSales[quantity]))
+
+Inventory Turnover =
+DIVIDE(SUM(FactSales[sold_cost_usd])-SUM(FactReturns[restored_cost_usd]),
+ AVERAGEX(VALUES(DimDate[business_date]),CALCULATE(SUM(FactInventorySnapshot[inventory_value_usd]))))
+
+Observed Stockout Rate =
+DIVIDE(CALCULATE(COUNTROWS(FactInventorySnapshot),FactInventorySnapshot[available_quantity]=0),
+ COUNTROWS(FactInventorySnapshot))
+
+Repeat Purchase Rate =
+VAR Purchasing = SUMMARIZE(FactSales,DimCustomer[customer_id])
+VAR Repeating = FILTER(Purchasing,CALCULATE(DISTINCTCOUNT(FactSales[order_id]))>=2)
+RETURN DIVIDE(COUNTROWS(Repeating),COUNTROWS(Purchasing))
+
+Customer Retention =
+VAR StartDate = MIN(DimDate[business_date])
+VAR DaysInPeriod = DATEDIFF(StartDate,MAX(DimDate[business_date]),DAY)+1
+VAR CurrentCustomers = SUMMARIZE(FactSales,DimCustomer[customer_id])
+VAR PriorCustomers = CALCULATETABLE(SUMMARIZE(FactSales,DimCustomer[customer_id]),
+ REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[business_date],StartDate-DaysInPeriod,StartDate-1))
+RETURN DIVIDE(COUNTROWS(INTERSECT(PriorCustomers,CurrentCustomers)),COUNTROWS(PriorCustomers))
