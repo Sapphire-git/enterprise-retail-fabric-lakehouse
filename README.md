@@ -6,23 +6,49 @@ How much profit did the business earn today, and how much did an earlier order u
 
 [Demo and 30 interview questions](PROJECT_LEARNING_GUIDE.md) · [Validation evidence](PROJECT_STATUS.md) · [Deployment and rollback](docs/fabric-deployment.md)
 
+## Architecture
+
+The lakehouse uses Bronze to preserve source evidence, Silver to resolve revisions, and Gold to serve consistent retail facts. A reconciliation gate controls which Gold snapshot reaches consumers.
+
 ```mermaid
 flowchart TD
- A[15 synthetic source contracts] --> B[Bronze hash and schema checks]
- B --> C[Quarantine and audit]
- B --> D[Silver versioned Delta records]
- D --> E[Customer and product history]
- D --> F[Sales, returns and inventory facts]
- E --> F
- F --> G[DuckDB comparison]
- A --> H[Independent Python calculations]
- H --> G
- G -->|match| I[Approved serving snapshot]
- I --> J[Power BI Direct Lake]
- I --> K[Warehouse SQL]
+    subgraph OFFLINE["Locally verified · source and Bronze"]
+        SRC["15 source contracts + product schema v2"] --> CSV["Seeded CSVs + checksum manifest"]
+        CSV --> BRONZE["Bronze · verify digests and validate rows"]
+        BRONZE --> RAW["Immutable raw archive + audit"]
+        BRONZE --> REJECT["Quarantine · row-level reason codes"]
+        BRONZE --> ACCEPT["Accepted records"]
+    end
+
+    subgraph TARGET["Fabric target · deployment design"]
+        SILVER["Silver · typed, deduplicated Delta versions"]
+        HIST["Customer and product · Type 2 history"]
+        GOLD["Gold · sales, returns and inventory facts"]
+        GATE{"Gold totals match independent reference?"}
+        APPROVED["Approved, versioned Gold snapshot"]
+        HOLD["Hold publication · retain prior snapshot"]
+        BI["Direct Lake semantic model → Power BI report"]
+        WH["Fabric Warehouse → T-SQL consumers"]
+
+        SILVER --> HIST --> GOLD
+        SILVER --> GOLD
+        GOLD --> GATE
+        GATE -->|Pass| APPROVED
+        GATE -->|Fail| HOLD
+        APPROVED --> BI
+        APPROVED --> WH
+    end
+
+    ACCEPT --> SILVER
+    CSV --> REF["Independent Python finance reference"]
+    REF -.-> GATE
 ```
 
-The diagram shows the Fabric target. The offline checks cover fixture generation, Bronze, financial examples and deployment metadata.
+| What runs locally | What still needs validation |
+|---|---|
+| Fixture generation, Bronze archive and replay, row quarantine, and independent Python and SQLite finance examples | Spark/Delta replay and DuckDB parity, followed by Fabric pipeline, Warehouse, Direct Lake, DAX, and role-access checks |
+
+See the [dimensional model](docs/dimensional-model.md) for table grain and keys, and the [Fabric deployment design](docs/fabric-deployment.md) for orchestration, release checks, and rollback.
 
 ## Reproduce the offline checks
 
